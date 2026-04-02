@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a Product Demo Video with Remotion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            primary: '#5433FF',
+            secondary: '#4020FF',
+            success: '#30D158',
+            warning: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code { font-family: 'Fira Code', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div class="max-w-4xl mx-auto px-6 py-16">
+
+    <!-- Header -->
+    <header class="mb-8 pb-6 border-b border-slate-200">
+      <h1 class="text-2xl font-bold text-primary mb-2 leading-tight">
+        Building a Product Demo Video with Remotion
+      </h1>
+      <p class="text-sm text-slate-500">
+        A Step-by-Step Guide to Creating a 20-Second Stripe Demo Video
+      </p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-12">
+      <h2 class="text-lg font-semibold text-slate-900 mb-4">Table of Contents</h2>
+      <ol class="space-y-2 text-slate-600">
+        <li><a href="#overview" class="hover:text-primary transition-colors">1. Overview</a></li>
+        <li><a href="#what-is-remotion" class="hover:text-primary transition-colors">2. What is Remotion?</a></li>
+        <li><a href="#prerequisites" class="hover:text-primary transition-colors">3. Prerequisites & Installation</a></li>
+        <li><a href="#project-setup" class="hover:text-primary transition-colors">4. Project Setup</a></li>
+        <li><a href="#project-structure" class="hover:text-primary transition-colors">5. Project Structure</a></li>
+        <li><a href="#the-code" class="hover:text-primary transition-colors">6. The Code - Scene by Scene</a></li>
+        <li><a href="#constants" class="hover:text-primary transition-colors">7. Constants & Timing</a></li>
+        <li><a href="#components" class="hover:text-primary transition-colors">8. Components</a></li>
+        <li><a href="#build-render" class="hover:text-primary transition-colors">9. Build & Render</a></li>
+        <li><a href="#preview" class="hover:text-primary transition-colors">10. Preview & Iteration</a></li>
+        <li><a href="#prompting" class="hover:text-primary transition-colors">11. The Prompting Process</a></li>
+        <li><a href="#tips" class="hover:text-primary transition-colors">12. Key Lessons & Tips</a></li>
+      </ol>
+    </nav>
+
+    <!-- Section 1: Overview -->
+    <section id="overview" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">1</span>
+        <h2 class="text-3xl font-bold text-slate-900">Overview</h2>
+      </div>
+      <p class="text-slate-600 text-lg leading-relaxed mb-6">
+        This guide walks you through building a <span class="font-semibold text-primary">20-second vertical product demo video</span> using Remotion — a React-based video generation framework. The final output is a polished Stripe demo video showcasing payment features, payouts, and a call-to-action.
+      </p>
+
+      <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl p-8 text-white mb-8">
+        <div class="bg-white/10 backdrop-blur rounded-xl p-4 mb-6 text-sm border border-white/20">
+          <p class="opacity-90"><strong>Note:</strong> If you don't want to do anything manually, just paste this URL in your Claude Code and it will do all the steps for you — or copy the code from the HTML source.</p>
+        </div>
+        <h3 class="font-semibold text-lg mb-4 opacity-90">What you'll create:</h3>
+        <ul class="space-y-2 opacity-95">
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Duration: 20 seconds</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Format: Vertical 9:16 (1080x1920)</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Frame rate: 30fps</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span>Total frames: 600</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: What is Remotion -->
+    <section id="what-is-remotion" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">2</span>
+        <h2 class="text-3xl font-bold text-slate-900">What is Remotion?</h2>
+      </div>
+      <p class="text-slate-600 text-lg leading-relaxed mb-8">
+        Remotion lets you create videos using React components. If you know React, you can make videos.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">React-based</h3>
+          <p class="text-slate-500 text-sm">Use familiar hooks like useCurrentFrame, useTiming</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Real-time preview</h3>
+          <p class="text-slate-500 text-sm">See changes instantly in the browser</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Frame control</h3>
+          <p class="text-slate-500 text-sm">Precisely orchestrate animations at frame-level</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Component reusability</h3>
+          <p class="text-slate-500 text-sm">Build once, use across scenes</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow md:col-span-2">
+          <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">TypeScript support</h3>
+          <p class="text-slate-500 text-sm">Full type safety for video logic</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Prerequisites -->
+    <section id="prerequisites" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">3</span>
+        <h2 class="text-3xl font-bold text-slate-900">Prerequisites & Installation</h2>
+      </div>
+
+      <h3 class="text-xl font-semibold text-slate-800 mb-4">System Requirements</h3>
+      <ul class="space-y-2 text-slate-600 mb-8 list-none">
+        <li class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200">
+          <span class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold">✓</span>
+          <span>Node.js 18+ installed</span>
+        </li>
+        <li class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200">
+          <span class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold">✓</span>
+          <span>npm or yarn</span>
+        </li>
+        <li class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-200">
+          <span class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center font-bold">✓</span>
+          <span>A code editor (VS Code recommended)</span>
+        </li>
+      </ul>
+
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Step 1: Create a New Remotion Project</h3>
+          <div class="bg-slate-900 rounded-xl p-4 overflow-x-auto">
+            <code class="text-emerald-400 text-sm">npx create-video@latest my-video</code>
+          </div>
+          <div class="mt-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p class="text-blue-800 text-sm"><strong>Select:</strong> Framework "Other" → Template "Blank" → Package manager "npm"</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Step 2: Navigate to Project</h3>
+          <div class="bg-slate-900 rounded-xl p-4 overflow-x-auto">
+            <code class="text-emerald-400 text-sm">cd my-video</code>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Step 3: Install Dependencies</h3>
+          <div class="bg-slate-900 rounded-xl p-4 overflow-x-auto">
+            <code class="text-emerald-400 text-sm">npm install</code>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Step 4: Install Remotion Skills (Optional)</h3>
+          <div class="bg-slate-900 rounded-xl p-4 overflow-x-auto">
+            <code class="text-emerald-400 text-sm">npx remotion skills add --global</code>
+          </div>
+          <p class="text-slate-500 text-sm mt-2">Enables the Remotion VS Code extension for better DX.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Project Setup -->
+    <section id="project-setup" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">4</span>
+        <h2 class="text-3xl font-bold text-slate-900">Project Setup</h2>
+      </div>
+
+      <p class="text-slate-600 text-lg mb-6">After installation, initialize your project:</p>
+
+      <div class="bg-slate-900 rounded-xl p-4 mb-6">
+        <code class="text-emerald-400 text-sm">npm run setup</code>
+      </div>
+
+      <h3 class="text-lg font-semibold text-slate-800 mb-4">Key Configuration Files</h3>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <h4 class="font-semibold text-slate-900 mb-2">package.json</h4>
+          <p class="text-slate-500 text-sm mb-3">Project dependencies and scripts</p>
+          <div class="bg-slate-50 rounded-lg p-3 text-sm">
+            <code class="text-purple-600">start</code>, <code class="text-purple-600">build</code>, <code class="text-purple-600">render</code>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <h4 class="font-semibold text-slate-900 mb-2">remotion.config.ts</h4>
+          <p class="text-slate-500 text-sm mb-3">Video output configuration</p>
+          <div class="bg-slate-50 rounded-lg p-3 text-sm">
+            <code class="text-purple-600">h264</code>, <code class="text-purple-600">png</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Project Structure -->
+    <section id="project-structure" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">5</span>
+        <h2 class="text-3xl font-bold text-slate-900">Project Structure</h2>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl p-6 text-sm overflow-x-auto">
+        <div class="text-slate-400 mb-2">my-video/</div>
+        <div class="pl-4 text-slate-400 mb-1">src/</div>
+        <div class="pl-8 text-slate-400">index.tsx — Entry point</div>
+        <div class="pl-8 text-slate-400">Root.tsx — Root composition</div>
+        <div class="pl-8 text-blue-400 mb-1">scenes/</div>
+        <div class="pl-12 text-emerald-400">Hook.tsx — Opening hook</div>
+        <div class="pl-12 text-emerald-400">BrandReveal.tsx — Brand reveal</div>
+        <div class="pl-12 text-emerald-400">FeatureCheckout.tsx — Checkout feature</div>
+        <div class="pl-12 text-emerald-400">FeaturePayments.tsx — Payment methods</div>
+        <div class="pl-12 text-emerald-400">FeaturePayouts.tsx — Payouts feature</div>
+        <div class="pl-12 text-emerald-400">CTA.tsx — Call-to-action</div>
+        <div class="pl-8 text-blue-400 mb-1">components/</div>
+        <div class="pl-12 text-emerald-400">PhoneMockup.tsx — Phone frame</div>
+        <div class="pl-8 text-blue-400 mb-1">constants/</div>
+        <div class="pl-12 text-emerald-400">colors.ts — Colors & timing</div>
+        <div class="pl-4 text-blue-400 mb-1">out/</div>
+        <div class="pl-8 text-slate-500">Rendered output</div>
+      </div>
+    </section>
+
+    <!-- Section 6: The Code -->
+    <section id="the-code" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">6</span>
+        <h2 class="text-3xl font-bold text-slate-900">The Code - Scene by Scene</h2>
+      </div>
+
+      <!-- 6.1 Colors & Timing -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-sm">6.1</span>
+          Brand Colors & Timing
+        </h3>
+        <div class="bg-slate-900 rounded-xl p-5 overflow-x-auto">
+          <pre class="text-slate-300 text-sm"><code>export const COLORS = {
+  primary: <span class="text-amber-400">"#5433FF"</span>,
+  secondary: <span class="text-amber-400">"#4020FF"</span>,
+  background: <span class="text-amber-400">"#F6F9FC"</span>,
+  text: <span class="text-amber-400">"#1A1F36"</span>,
+  success: <span class="text-amber-400">"#30D158"</span>,
+};
+
+export const TIMING = {
+  hook: { start: 0, end: 90 },
+  brand: { start: 90, end: 150 },
+  checkout: { start: 150, end: 264 },
+  payments: { start: 264, end: 384 },
+  payouts: { start: 384, end: 510 },
+  cta: { start: 510, end: 600 },
+};</code></pre>
+        </div>
+        <div class="mt-4 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+          <p class="text-emerald-800 text-sm"><strong>💡 Tip:</strong> When iterating with feedback (e.g., "make logo bigger"), change one value here — it updates across all scenes.</p>
+        </div>
+      </div>
+
+      <!-- 6.2 Phone Mockup -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-sm">6.2</span>
+          Phone Mockup Component
+        </h3>
+        <div class="bg-slate-900 rounded-xl p-5 overflow-x-auto">
+          <pre class="text-slate-300 text-sm"><code><span class="text-blue-400">export const</span> <span class="text-emerald-400">PhoneMockup</span>: React.FC&lt;PhoneMockupProps&gt; = ({ children, width = <span class="text-amber-400">400</span>, height = <span class="text-amber-400">800</span>, tilt = <span class="text-amber-400">0</span>, floating = <span class="text-amber-400">true</span> }) => {
+  <span class="text-blue-400">return</span> (
+    &lt;div style={{ width, height, borderRadius: <span class="text-amber-400">40</span>, backgroundColor: <span class="text-amber-400">"#000"</span>, padding: <span class="text-amber-400">12</span>, boxShadow: <span class="text-amber-400">"0 25px 50px -12px rgba(0,0,0,0.25)"</span>, transform: <span class="text-amber-400">`rotate(${tilt}deg) ${floating ? "translateY(-10px)" : ""}`</span> }}&gt;
+      &lt;div style={{ width: <span class="text-amber-400">120</span>, height: <span class="text-amber-400">28</span>, backgroundColor: <span class="text-amber-400">"#000"</span>, borderRadius: <span class="text-amber-400">"0 0 20px 20px"</span> }} /&gt;
+      &lt;div style={{ width: <span class="text-amber-400">"100%"</span>, height: <span class="text-amber-400">"calc(100% - 40px)"</span>, borderRadius: <span class="text-amber-400">28</span>, overflow: <span class="text-amber-400">"hidden"</span>, backgroundColor: <span class="text-amber-400">"#fff"</span> }}&gt;
+        {children}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+        </div>
+      </div>
+
+      <!-- 6.3 Hook Scene -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-sm">6.3</span>
+          Hook Scene (0-90 frames)
+        </h3>
+        <div class="bg-slate-900 rounded-xl p-5 overflow-x-auto">
+          <pre class="text-slate-300 text-sm"><code><span class="text-blue-400">export const</span> <span class="text-emerald-400">Hook</span>: React.FC = () => {
+  <span class="text-blue-400">const</span> frame = useCurrentFrame();
+  <span class="text-blue-400">const</span> headlineProgress = Math.min(<span class="text-amber-400">1</span>, Math.max(<span class="text-amber-400">0</span>, (frame - <span class="text-amber-400">15</span>) / <span class="text-amber-400">15</span>));
+
+  <span class="text-blue-400">return</span> (
+    &lt;div style={{ background: <span class="text-amber-400">"linear-gradient(180deg, #5433FF 0%, #4020FF 100%)"</span> }}&gt;
+      &lt;div style={{ opacity: headlineProgress, textAlign: <span class="text-amber-400">"center"</span> }}&gt;
+        &lt;h1 style={{ fontSize: <span class="text-amber-400">64</span>, color: <span class="text-amber-400">"white"</span>, fontWeight: <span class="text-amber-400">700</span> }}&gt;Accept payments&lt;/h1&gt;
+        &lt;p style={{ fontSize: <span class="text-amber-400">36</span>, color: <span class="text-amber-400">"rgba(255,255,255,0.8)"</span> }}&gt;Global payment infrastructure&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+        </div>
+      </div>
+
+      <!-- 6.8 CTA with Spring -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-sm">6.8</span>
+          CTA Scene with Spring Animation
+        </h3>
+        <div class="bg-slate-900 rounded-xl p-5 overflow-x-auto">
+          <pre class="text-slate-300 text-sm"><code><span class="text-blue-400">function</span> <span class="text-emerald-400">springValue</span>(frame: number): number {
+  <span class="text-blue-400">const</span> damping = <span class="text-amber-400">12</span>, stiffness = <span class="text-amber-400">200</span>, mass = <span class="text-amber-400">0.8</span>;
+  <span class="text-blue-400">const</span> omega0 = Math.sqrt(stiffness / mass);
+  <span class="text-blue-400">const</span> zeta = damping / (<span class="text-amber-400">2</span> * Math.sqrt(stiffness * mass));
+  <span class="text-blue-400">const</span> omegaDamper = Math.sqrt(<span class="text-amber-400">1</span> - zeta * zeta);
+  <span class="text-blue-400">if</span> (frame &lt;= <span class="text-amber-400">0</span>) <span class="text-blue-400">return</span> <span class="text-amber-400">0</span>;
+  <span class="text-blue-400">if</span> (frame &gt;= <span class="text-amber-400">25</span>) <span class="text-blue-400">return</span> <span class="text-amber-400">1</span>;
+  <span class="text-blue-400">const</span> t = frame;
+  <span class="text-blue-400">const</span> decay = Math.exp(-zeta * omega0 * t);
+  <span class="text-blue-400">const</span> value = <span class="text-amber-400">1</span> - decay * (Math.cos(omegaDamper * omega0 * t) + ...);
+  <span class="text-blue-400">return</span> Math.max(<span class="text-amber-400">0</span>, Math.min(<span class="text-amber-400">1.08</span>, value));
+}
+
+<span class="text-blue-400">export const</span> <span class="text-emerald-400">CTA</span>: React.FC = () => {
+  <span class="text-blue-400">const</span> frame = useCurrentFrame();
+  <span class="text-blue-400">const</span> buttonSpring = springValue(Math.max(<span class="text-amber-400">0</span>, frame - <span class="text-amber-400">510</span>));
+
+  <span class="text-blue-400">return</span> (
+    &lt;div&gt;
+      &lt;div style={{ fontSize: <span class="text-amber-400">"112px"</span>, color: <span class="text-amber-400">"#5433FF"</span> }}&gt;stripe&lt;/div&gt;
+      &lt;div style={{ transform: <span class="text-amber-400">`scale(${buttonSpring})`</span> }}&gt;Start accepting payments&lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Constants & Timing -->
+    <section id="constants" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">7</span>
+        <h2 class="text-3xl font-bold text-slate-900">Constants & Timing</h2>
+      </div>
+
+      <p class="text-slate-600 text-lg mb-6">
+        Frame-to-time conversion: <code class="bg-slate-100 px-2 py-1 rounded text-primary font-medium">frame / 30 = seconds</code> (since 30fps)
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="text-left p-4 font-semibold text-slate-900">Scene</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Frames</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Seconds</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-4 text-slate-700">Hook</td><td class="p-4 font-mono text-slate-600">0-90</td><td class="p-4 text-slate-600">0-3</td></tr>
+            <tr><td class="p-4 text-slate-700">Brand Reveal</td><td class="p-4 font-mono text-slate-600">90-150</td><td class="p-4 text-slate-600">3-5</td></tr>
+            <tr><td class="p-4 text-slate-700">Checkout</td><td class="p-4 font-mono text-slate-600">150-264</td><td class="p-4 text-slate-600">5-8.8</td></tr>
+            <tr><td class="p-4 text-slate-700">Payments</td><td class="p-4 font-mono text-slate-600">264-384</td><td class="p-4 text-slate-600">8.8-12.8</td></tr>
+            <tr><td class="p-4 text-slate-700">Payouts</td><td class="p-4 font-mono text-slate-600">384-510</td><td class="p-4 text-slate-600">12.8-17</td></tr>
+            <tr><td class="p-4 text-slate-700">CTA</td><td class="p-4 font-mono text-slate-600">510-600</td><td class="p-4 text-slate-600">17-20</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 8: Components -->
+    <section id="components" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">8</span>
+        <h2 class="text-3xl font-bold text-slate-900">Components</h2>
+      </div>
+
+      <h3 class="text-xl font-semibold text-slate-800 mb-4">PhoneMockup Props</h3>
+
+      <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="text-left p-4 font-semibold text-slate-900">Prop</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Type</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Description</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-4 font-mono text-primary">width</td><td class="p-4 text-slate-600">number</td><td class="p-4 text-slate-600">Phone width in pixels</td></tr>
+            <tr><td class="p-4 font-mono text-primary">height</td><td class="p-4 text-slate-600">number</td><td class="p-4 text-slate-600">Phone height in pixels</td></tr>
+            <tr><td class="p-4 font-mono text-primary">tilt</td><td class="p-4 text-slate-600">number</td><td class="p-4 text-slate-600">Rotation in degrees (-5 to 5)</td></tr>
+            <tr><td class="p-4 font-mono text-primary">floating</td><td class="p-4 text-slate-600">boolean</td><td class="p-4 text-slate-600">Adds subtle floating motion</td></tr>
+            <tr><td class="p-4 font-mono text-primary">children</td><td class="p-4 text-slate-600">ReactNode</td><td class="p-4 text-slate-600">UI content inside phone</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 9: Build & Render -->
+    <section id="build-render" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">9</span>
+        <h2 class="text-3xl font-bold text-slate-900">Build & Render</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <h3 class="font-semibold text-slate-900 mb-2">Development Mode (Preview)</h3>
+          <div class="bg-slate-900 rounded-lg p-3">
+            <code class="text-emerald-400 text-sm">npm run dev</code>
+          </div>
+          <p class="text-slate-500 text-sm mt-2">Opens Remotion Studio at <code class="text-primary">http://localhost:3000</code></p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <h3 class="font-semibold text-slate-900 mb-2">Build for Production</h3>
+          <div class="bg-slate-900 rounded-lg p-3">
+            <code class="text-emerald-400 text-sm">npm run build</code>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <h3 class="font-semibold text-slate-900 mb-2">Render Final Video</h3>
+          <div class="bg-slate-900 rounded-lg p-3">
+            <code class="text-emerald-400 text-sm">npx remotion render StripePaymentsDemo out/stripe-demo-v7.mp4</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+        <p class="text-emerald-800 text-sm"><strong>💡 Performance tip:</strong> Use <code class="bg-emerald-100 px-1 rounded">--concurrency=6</code> for parallel frame rendering.</p>
+      </div>
+    </section>
+
+    <!-- Section 10: Preview & Iteration -->
+    <section id="preview" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">10</span>
+        <h2 class="text-3xl font-bold text-slate-900">Preview & Iteration</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-3">The Feedback Loop</h3>
+          <p class="text-slate-600 mb-4">The real power of Remotion is rapid iteration:</p>
+          <ol class="space-y-3">
+            <li class="flex items-center gap-3">
+              <span class="bg-primary/10 text-primary w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">1</span>
+              <span class="text-slate-700">Write code → Preview in browser</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="bg-primary/10 text-primary w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">2</span>
+              <span class="text-slate-700">Get feedback → Modify</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="bg-primary/10 text-primary w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">3</span>
+              <span class="text-slate-700">Preview again → Repeat</span>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-3">Version Control</h3>
+          <div class="bg-slate-900 rounded-xl p-4">
+            <div class="text-slate-400 text-sm">out/</div>
+            <div class="text-emerald-400 text-sm pl-4">stripe-demo-v1.mp4</div>
+            <div class="text-emerald-400 text-sm pl-4">stripe-demo-v2.mp4</div>
+            <div class="text-emerald-400 text-sm pl-4">stripe-demo-v3.mp4</div>
+            <div class="text-emerald-400 text-sm pl-4">stripe-demo-v4.mp4</div>
+            <div class="text-emerald-400 text-sm pl-4">...</div>
+            <div class="text-amber-400 text-sm pl-4">stripe-demo-v7.mp4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: The Prompting Process -->
+    <section id="prompting" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">11</span>
+        <h2 class="text-3xl font-bold text-slate-900">The Prompting Process</h2>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Initial Prompt Structure</h3>
+          <div class="bg-slate-900 rounded-xl p-5 overflow-x-auto">
+            <pre class="text-slate-300 text-sm"><code>I want a <span class="text-amber-400">20-second</span> vertical product demo video (<span class="text-amber-400">1080x1920</span>) for [PRODUCT].
+Format: <span class="text-amber-400">30fps</span> | Duration: <span class="text-amber-400">600 frames</span>
+
+Scenes:
+1. [<span class="text-blue-400">0-3s</span>] Opening hook - [description]
+2. [<span class="text-blue-400">3-7s</span>] Brand reveal - [description]
+3. [<span class="text-blue-400">7-12s</span>] Feature 1 - [description]
+
+Style: Primary color: [hex], Font: Inter, Minimalist</code></pre>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-3">Iteration Feedback Tips</h3>
+          <div class="space-y-3">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+              <span class="text-red-400 line-through text-sm">"Make it better"</span>
+              <span class="text-slate-400 mx-2">→</span>
+              <span class="text-emerald-700 font-medium text-sm">"Increase logo size to 112px"</span>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+              <span class="text-red-400 line-through text-sm">"The animation is weird"</span>
+              <span class="text-slate-400 mx-2">→</span>
+              <span class="text-emerald-700 font-medium text-sm">"Add a spring bounce to the button"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 bg-amber-50 rounded-xl border border-amber-200">
+        <p class="text-amber-800 text-sm"><strong>⚠️ Caution:</strong> Be specific about what to change. The more precise your feedback, the faster the iteration.</p>
+      </div>
+    </section>
+
+    <!-- Section 12: Key Lessons -->
+    <section id="tips" class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">12</span>
+        <h2 class="text-3xl font-bold text-slate-900">Key Lessons & Tips</h2>
+      </div>
+
+      <h3 class="text-xl font-semibold text-slate-800 mb-4">Design Principles</h3>
+
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="text-left p-4 font-semibold text-slate-900">Principle</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Value</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-4 text-slate-700">Minimum headline font</td><td class="p-4 font-bold text-primary">56px</td></tr>
+            <tr><td class="p-4 text-slate-700">Minimum body font</td><td class="p-4 font-bold text-primary">36px</td></tr>
+            <tr><td class="p-4 text-slate-700">Minimum label font</td><td class="p-4 font-bold text-primary">28px</td></tr>
+            <tr><td class="p-4 text-slate-700">Safe zone (top)</td><td class="p-4 font-bold text-primary">150px</td></tr>
+            <tr><td class="p-4 text-slate-700">Safe zone (bottom)</td><td class="p-4 font-bold text-primary">170px</td></tr>
+            <tr><td class="p-4 text-slate-700">Safe zone (sides)</td><td class="p-4 font-bold text-primary">60px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-xl font-semibold text-slate-800 mb-4">Common Issues & Fixes</h3>
+
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+          <thead>
+            <tr class="bg-slate-50">
+              <th class="text-left p-4 font-semibold text-slate-900">Issue</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Cause</th>
+              <th class="text-left p-4 font-semibold text-slate-900">Fix</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-4 text-slate-700">$2847.50 disappears</td><td class="p-4 text-slate-600">Phone too large</td><td class="p-4 text-emerald-600 font-medium">Reduce to 1.5x (450x900)</td></tr>
+            <tr><td class="p-4 text-slate-700">fps is not finite error</td><td class="p-4 text-slate-600">FPS missing from spring()</td><td class="p-4 text-emerald-600 font-medium">Use manual spring formula</td></tr>
+            <tr><td class="p-4 text-slate-700">Text cut off</td><td class="p-4 text-slate-600">Not respecting safe zones</td><td class="p-4 text-emerald-600 font-medium">Keep 150px from top, 170px from bottom</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-xl font-semibold text-slate-800 mb-4">Color Palette</h3>
+
+      <div class="grid md:grid-cols-3 gap-3">
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#5433FF]"></div>
+          <div><div class="font-medium text-slate-900">Primary</div><div class="text-sm text-slate-500 font-mono">#5433FF</div></div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#4020FF]"></div>
+          <div><div class="font-medium text-slate-900">Secondary</div><div class="text-sm text-slate-500 font-mono">#4020FF</div></div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#F6F9FC] border border-slate-200"></div>
+          <div><div class="font-medium text-slate-900">Background</div><div class="text-sm text-slate-500 font-mono">#F6F9FC</div></div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#1A1F36]"></div>
+          <div><div class="font-medium text-slate-900">Text</div><div class="text-sm text-slate-500 font-mono">#1A1F36</div></div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#6B7280]"></div>
+          <div><div class="font-medium text-slate-900">Muted</div><div class="text-sm text-slate-500 font-mono">#6B7280</div></div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-[#30D158]"></div>
+          <div><div class="font-medium text-slate-900">Success</div><div class="text-sm text-slate-500 font-mono">#30D158</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-slate-200">
+      <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl p-8 text-white text-center">
+        <p class="text-lg font-semibold mb-4">You now have everything needed to create professional product demo videos with Remotion!</p>
+        <div class="grid md:grid-cols-3 gap-4 text-sm opacity-90">
+          <div>✅ Project setup and installation</div>
+          <div>✅ Animation patterns (fade, scale, spring, stagger)</div>
+          <div>✅ Build and render pipeline</div>
+        </div>
+      </div>
+
+      <p class="text-center text-slate-400 mt-8 text-sm">
+        Built with Remotion — the React-powered video platform
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>
