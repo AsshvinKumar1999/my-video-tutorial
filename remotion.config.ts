@@ -6,8 +6,13 @@
  */
 
 import { Config } from "@remotion/cli/config";
-import { enableTailwind } from '@remotion/tailwind-v4';
+import { enableTailwind } from "@remotion/tailwind-v4";
 
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.overrideWebpackConfig(enableTailwind);
+
+// Vertical 9:16 format for mobile-first
+Config.overrideWidth(1080);
+Config.overrideHeight(1920);
+Config.overrideFps(30);
