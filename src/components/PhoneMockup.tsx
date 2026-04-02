@@ -18,7 +18,6 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
       className={`relative ${floating ? "animate-float" : ""} ${className}`}
       style={{
         width: "280px",
-        transform: `rotate(${tilt}deg)`,
         "--tilt": `${tilt}deg`,
       } as React.CSSProperties}
     >
