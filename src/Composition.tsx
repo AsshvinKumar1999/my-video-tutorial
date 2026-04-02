@@ -1,3 +1,5 @@
+import { Hook } from "./scenes/Hook";
+
 export const MyComposition = () => {
-  return null;
+  return <Hook />;
 };
